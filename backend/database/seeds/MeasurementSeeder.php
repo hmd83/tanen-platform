@@ -30,6 +30,8 @@ class MeasurementSeeder extends Seeder
             's_fly_a'   => 'sound_flying_adult',
             's_tot'     => 'sound_total',
             't_i'       => 'temp_inside',
+            't_0'       => 'temp_0',
+            't_1'       => 'temp_1',
             'bc_i'      => 'bee_count_in',
             'bc_o'      => 'bee_count_out',
             'weight_kg_noOutlier' => 'weight_kg_noOutlier',
@@ -71,6 +73,8 @@ class MeasurementSeeder extends Seeder
             's_fly_a',
             's_tot',
             't_i',
+            't_0',
+            't_1',
             'bc_i',
             'bc_o',
             'weight_kg_noOutlier',
@@ -92,6 +96,53 @@ class MeasurementSeeder extends Seeder
             's_bin537_586Hz',     
         ];
 
+    protected $dial_sensors = [
+        'weight_kg',
+        'weight_kg_corrected',
+        't',
+        't_i',
+        't_0',
+        't_1',
+        'h',
+        'p',
+        'l',
+        'bv',
+        'rssi',
+        'snr',
+        's_tot',
+        'bc_i',
+        'bc_o',
+    ];
+
+    protected $hex_colors = [
+        'weight_kg'           => 'F29100',
+        'weight_kg_corrected' => 'F8B133',
+        'weight_kg_noOutlier' => 'B7701F',
+        'w'                   => 'E68A00',
+        'w_v'                 => 'D97706',
+        'w_fl'                => 'CA8A04',
+        'w_fr'                => 'B45309',
+        'w_bl'                => 'A16207',
+        'w_br'                => '92400E',
+        't'                   => 'FF001D',
+        't_i'                 => 'D80D0D',
+        't_0'                 => 'E64A19',
+        't_1'                 => 'C2185B',
+        'h'                   => '09BDEF',
+        'p'                   => '094DA0',
+        'l'                   => 'FBC02D',
+        'bv'                  => '049717',
+        'rssi'                => '7B1FA2',
+        'snr'                 => '00897B',
+        'bc_i'                => '27820E',
+        'bc_o'                => '754B1F',
+        's_tot'               => '5E35B1',
+        's_fan_4'             => '3949AB',
+        's_fan_6'             => '1E88E5',
+        's_fan_9'             => '00ACC1',
+        's_fly_a'             => '8E24AA',
+    ];
+
     public function run()
     {
         if (PhysicalQuantity::where('abbreviation','-')->count() == 0)
@@ -108,7 +159,11 @@ class MeasurementSeeder extends Seeder
         foreach ($this->valid_sensors as $abbr => $long) 
         {
         	$name = ucfirst(str_replace('_', ' ', $long));
-        	if (Measurement::where('abbreviation',$abbr)->count() == 0)
+        	$existing = Measurement::where('abbreviation',$abbr)->first();
+        	$showDial = in_array($abbr, $this->dial_sensors) ? 1 : 0;
+        	$hexColor = isset($this->hex_colors[$abbr]) ? $this->hex_colors[$abbr] : '333333';
+
+        	if (!$existing)
         	{
         		$pq_id = $pq->id;
         		$show  = in_array($abbr, $this->output_sensors);
@@ -125,6 +180,8 @@ class MeasurementSeeder extends Seeder
         				$pq_id = PhysicalQuantity::where('unit','kg')->first()->id;
         				break;
         			case 't_i':
+        			case 't_0':
+        			case 't_1':
         				$pq_id = PhysicalQuantity::where('name','Temperature')->first()->id;
         				break;
         			case 'bv':
@@ -134,8 +191,31 @@ class MeasurementSeeder extends Seeder
         				$pq_id = PhysicalQuantity::where('name','Pressure')->first()->id;
         				break;
         		}
-        		$data  = ['abbreviation'=>$abbr, 'show_in_charts'=>$show, 'physical_quantity_id'=>$pq_id];
+        		$data  = [
+        			'abbreviation'         => $abbr,
+        			'show_in_charts'       => $show,
+        			'show_in_dials'        => $showDial,
+        			'show_in_alerts'       => $showDial,
+        			'hex_color'            => $hexColor,
+        			'physical_quantity_id' => $pq_id,
+        		];
         		Measurement::create($data);
+        	}
+        	else
+        	{
+        		$updates = [];
+        		if ($showDial && !$existing->show_in_dials) {
+        			$updates['show_in_dials'] = 1;
+        		}
+        		if ($showDial && !$existing->show_in_alerts) {
+        			$updates['show_in_alerts'] = 1;
+        		}
+        		if ((empty($existing->hex_color) || $existing->hex_color === '333333') && $hexColor !== '333333') {
+        			$updates['hex_color'] = $hexColor;
+        		}
+        		if (!empty($updates)) {
+        			$existing->update($updates);
+        		}
         	}
         }
     }

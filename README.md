@@ -128,7 +128,10 @@ sudo chmod -R 775 storage bootstrap/cache
 # Runs all schema migrations + DeviceCorrectionSeeder + MeasurementSeeder + TanenArabicSeeder
 php artisan migrate --seed --force
 
-php artisan config:cache
+# IMPORTANT: Do NOT run `php artisan config:cache` (this codebase calls `env()` directly outside `config/`).
+# Always clear config and application cache instead:
+php artisan config:clear
+php artisan cache:clear
 php artisan route:cache
 php artisan view:cache
 ```
@@ -169,11 +172,11 @@ MAIL_FROM_NAME="Tanen"
   - **Mailgun (EU):** `MAIL_HOST=smtp.eu.mailgun.org`, `MAIL_PORT=587`, `MAIL_ENCRYPTION=tls`
 
 > **CRITICAL — Clear Config Cache After Editing `.env`:**  
-> Whenever you modify `MAIL_*` (or any `.env` value) in production, Laravel will keep using the old cached settings until you run:
+> Whenever you modify `MAIL_*` (or any `.env` value) in production, clear Laravel's config and app cache (do **not** run `php artisan config:cache`, because application classes call `env()` directly outside `config/`):
 > ```bash
 > cd /var/www/tanen-platform/backend
 > php artisan config:clear
-> php artisan config:cache
+> php artisan cache:clear
 > ```
 
 ### 4.2 Required DNS Records on `tanen.eu` (Deliverability)
@@ -333,17 +336,17 @@ Add to `crontab -e` (for user `www-data`):
 cd /var/www/tanen-platform/backend
 php artisan tinker --execute="\$u = App\User::where('email', 'admin@tanen.eu')->first(); \$u->attachRole(App\Role::where('name', 'superadmin')->first());"
 ```
-3. Log into the backend management interface at `https://api.tanen.eu/login` (and manage additional Arabic translations anytime at `https://api.tanen.eu/ar/translations`).
+3. Log into the backend management interface at `https://api.tanen.eu/login` (dashboard at `/dashboard`, measurements/dials/chart colors at `/en/measurement`, and Arabic translations at `/ar/translations`).
 
 ---
 
 ## 9. Connecting TanenBase Hardware via The Things Network (TTN)
 
-1. In `https://app.tanen.eu/devices`, click **Add own device** and copy the generated **Device unique identifier (`key`)** (or set it to match your station's identifier).
+1. In `https://app.tanen.eu/devices`, click **Add own device** and copy the generated **Device unique identifier (`key`)** (matching your device's TTN **DevEUI**).
 2. Configure the **TanenBase** payload formatter (`tanen-decoder.js` from `https://github.com/hmd83/tanen`) in your TTN Application.
-3. Configure a TTN Webhook / HTTP Integration pointing to:
-   - `POST https://api.tanen.eu/api/sensors` (passing `key=<device_key>` and decoded sensor fields such as `weight_kg`, `t`, `t_i`, `h`, `bv`).
-4. Test posting a measurement from CLI:
+3. Configure a **TTN v3 Custom Webhook** (**JSON** format, **Uplink message** enabled with empty path) pointing to:
+   - `POST https://api.tanen.eu/api/lora_sensors` (reads `end_device_ids.dev_eui` and `uplink_message.decoded_payload`, or `https://api.tanen.eu/api/lora_sensors_auth` with `Authorization: Bearer <token>` for higher rate limits).
+4. Test posting a direct flat measurement from CLI (`POST /api/sensors`):
    ```bash
    curl -X POST "https://api.tanen.eu/api/sensors?key=YOUR_DEVICE_KEY&weight_kg=42.35&t=24.1&bv=4.52"
    ```

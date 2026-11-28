@@ -811,7 +811,7 @@ class DeviceController extends Controller
                     $device_added   = Category::findCategoryByRootParentAndName('hive', 'device', 'id_added', ['system']);
                     $device_removed = Category::findCategoryByRootParentAndName('hive', 'device', 'id_removed', ['system']);
 
-                    if (isset($device_removed) && ($device['hive_id'] == null || ($device['hive_id'] != null && $device_new['hive_id'] != null))) // removed, or hive_id changed
+                    if (isset($device_removed) && isset($device_removed->id) && ($device['hive_id'] == null || ($device['hive_id'] != null && $device_new['hive_id'] != null))) // removed, or hive_id changed
                     {
                         $notes                      = $device_removed->transName().': '.$device_new['name'];
                         $items                      = [];
@@ -819,7 +819,7 @@ class DeviceController extends Controller
                         Inspection::createInspection($items, $device_new['hive_id'], null, $notes, $timeZone); // set inspection to old hive id (from unchanged device object)
                     }
 
-                    if (isset($device_added) && $device['hive_id'] != null) // device added, or changed to new id
+                    if (isset($device_added) && isset($device_added->id) && $device['hive_id'] != null) // device added, or changed to new id
                     {
                         $notes                    = $device_added->transName().': '.$device_new['name'];
                         $items                    = [];
