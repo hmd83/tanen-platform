@@ -546,6 +546,7 @@ import {
   timeZone,
 } from '@mixins/momentMixin'
 import { sensorMixin } from '@mixins/sensorMixin'
+import { isArabicLocale } from '@utils/arabicLocales'
 import Treeselect from '@riophae/vue-treeselect'
 import { mapGetters } from 'vuex'
 
@@ -1039,6 +1040,11 @@ export default {
     },
     touchDevice() {
       return window.matchMedia('(hover: none)').matches
+    },
+  },
+  watch: {
+    locale() {
+      this.setPeriodTitle()
     },
   },
   created() {
@@ -1613,6 +1619,10 @@ export default {
             .format('H') +
           unit
         )
+      } else if (isArabicLocale(this.locale)) {
+        return this.$moment(date)
+          .locale(this.locale)
+          .format('D MMMM')
       } else {
         const currentYear = this.$moment(date).format('YYYY')
         const currentYearEn = ', ' + currentYear

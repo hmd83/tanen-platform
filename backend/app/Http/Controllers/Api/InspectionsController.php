@@ -252,7 +252,7 @@ class InspectionsController extends Controller
     public function hive(Request $request, $hive_id)
     {
         $hive   = $request->user()->allHives()->findOrFail($hive_id);
-        $locale = $request->filled('locale') ? $request->input('locale') : LaravelLocalization::getCurrentLocale();
+        $locale = $request->filled('locale') ? strtolower(substr($request->input('locale'), 0, 2)) : LaravelLocalization::getCurrentLocale();
         return response()->json($hive->inspection_items_by_date($request, $locale));
     }
 

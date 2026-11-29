@@ -76,7 +76,12 @@
         :class="'d-flex flex-column' + (showInfo ? ' my-1' : '')"
       >
         <div class="d-flex align-center">
-          <Datetime v-model="updatedDate" type="datetime" class="color-accent">
+          <Datetime
+            :key="'sensor-date-' + $i18n.locale"
+            v-model="updatedDate"
+            type="datetime"
+            class="color-accent"
+          >
             <template slot="button-cancel">
               <v-btn text color="accent">{{ $t('Cancel') }}</v-btn>
             </template>

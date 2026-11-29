@@ -1,5 +1,6 @@
 import router from '@router'
 import store from '@state/store'
+import { getBaseLocale } from '@utils/arabicLocales'
 import axios from 'axios'
 
 const instance = axios.create({
@@ -49,7 +50,9 @@ instance.interceptors.request.use(
 
     const locale = store.getters['auth/userLocale']
     if (locale) {
-      instance.defaults.headers.common['Accept-Language'] = locale
+      instance.defaults.headers.common['Accept-Language'] = getBaseLocale(
+        locale
+      )
     }
     return config
   },

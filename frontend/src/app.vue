@@ -9,6 +9,13 @@
 </template>
 
 <script>
+import { Settings as LuxonSettings } from 'luxon'
+import {
+  getNumberLocale,
+  isArabicLocale,
+  setActiveLocale,
+} from '@utils/arabicLocales'
+
 export default {
   page: {
     // All subcomponent titles will be injected into this template.
@@ -23,8 +30,12 @@ export default {
     '$i18n.locale': {
       immediate: true,
       handler(locale) {
-        const isRtl = locale === 'ar'
+        const isRtl = isArabicLocale(locale)
+        setActiveLocale(locale)
         this.$vuetify.rtl = isRtl
+        this.$moment.locale(locale)
+        LuxonSettings.defaultNumberingSystem = 'latn'
+        LuxonSettings.defaultLocale = getNumberLocale(locale)
         if (typeof document !== 'undefined') {
           document.documentElement.dir = isRtl ? 'rtl' : 'ltr'
           document.documentElement.lang = locale

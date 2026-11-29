@@ -623,7 +623,12 @@ export default {
         frames: 10,
         offset: 1,
         prefix: this.$i18n.tc('Hive_short', 1),
-        country_code: this.locale === 'ar' || this.locale === 'en' ? '' : this.locale,
+        country_code:
+          this.locale === 'ar' ||
+          (this.locale && this.locale.toLowerCase().startsWith('ar-')) ||
+          this.locale === 'en'
+            ? ''
+            : this.locale,
         city: '',
         postal_code: '',
         street: '',

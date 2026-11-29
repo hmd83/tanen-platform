@@ -518,7 +518,8 @@ class AlertRule extends Model
                     $created_date       = gettype($a->created_at) == 'string' ? $a->created_at : $a->created_at->toDateTimeString();
                     $created_date_local = new Moment($created_date, 'UTC');
                     $locale_array       = config('laravellocalization.supportedLocales');
-                    $locale_identifier  = isset($locale_array[$u->locale]) ? $locale_array[$u->locale]['regional'] : null;
+                    $base_locale        = strtolower(substr($u->locale ?? '', 0, 2));
+                    $locale_identifier  = isset($locale_array[$base_locale]) ? $locale_array[$base_locale]['regional'] : null;
 
                     if ($locale_identifier)
                         \Moment\Moment::setLocale($locale_identifier);
@@ -625,7 +626,7 @@ class AlertRule extends Model
         else
         {
             if (isset($user->locale))
-                App::setLocale($user->locale); // make sure all (blade)translations are in users language
+                App::setLocale(strtolower(substr($user->locale, 0, 2))); // make sure all (blade)translations are in users language
         }
 
         // Evaluate rule

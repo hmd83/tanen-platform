@@ -25,12 +25,31 @@ import languages from '@assets/js/languages'
 import { ResizeObserver as Polyfill } from '@juggle/resize-observer'
 import '@riophae/vue-treeselect/dist/vue-treeselect.css'
 import moment from 'moment-timezone'
+import 'moment/locale/ar'
+import {
+  DateTime as LuxonDateTime,
+  Info as LuxonInfo,
+  Settings as LuxonSettings,
+} from 'luxon'
+import { Datetime as VueDatetime } from 'vue-datetime'
+import {
+  buildArabicMessages,
+  getNumberLocale,
+  registerArabicLuxonLocales,
+  registerArabicMomentLocales,
+  setActiveLocale,
+} from '@utils/arabicLocales'
 import vueCountryRegionSelect from 'vue-country-region-select'
 import VueEllipseProgress from 'vue-ellipse-progress'
 import LocalizedCountrySelect from '@components/localized-country-select.vue'
 import './plugins/element.js'
 
 import App from './app.vue'
+
+// Register all Arabic regional locales with full month names and Western Arabic numerals (0-9)
+registerArabicMomentLocales(moment)
+registerArabicLuxonLocales(LuxonDateTime, LuxonInfo, VueDatetime)
+LuxonSettings.defaultNumberingSystem = 'latn'
 
 Vue.use(VueI18n)
 Vue.use(vueCountryRegionSelect)
@@ -55,8 +74,9 @@ if (typeof window !== 'undefined') {
 const i18n = new VueI18n({
   // legacy: true,
   locale: languages.checkBrowserLanguage() || 'en',
+  fallbackLocale: 'ar',
   messages: {
-    ar,
+    ...buildArabicMessages(ar),
     cs,
     de,
     el,
@@ -76,6 +96,10 @@ const i18n = new VueI18n({
     // add 4-letter code like: 'en-US': enUS, (can only be imported without dash, as enUS)
   },
 })
+
+setActiveLocale(i18n.locale)
+moment.locale(i18n.locale)
+LuxonSettings.defaultLocale = getNumberLocale(i18n.locale)
 
 new Vue({
   router,

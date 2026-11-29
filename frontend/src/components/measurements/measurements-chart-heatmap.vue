@@ -180,6 +180,8 @@
 </template>
 
 <script>
+import { isArabicLocale } from '@utils/arabicLocales'
+
 export default {
   props: {
     data: {
@@ -376,6 +378,10 @@ export default {
             .format('H') +
           unit
         )
+      } else if (isArabicLocale(this.locale)) {
+        return this.$moment(date)
+          .locale(this.locale)
+          .format('D MMMM')
       } else {
         const currentYear = this.$moment(date).format('YYYY')
         const currentYearEn = ', ' + currentYear

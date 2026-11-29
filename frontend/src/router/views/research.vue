@@ -241,6 +241,7 @@
                   >
                     <v-col class="research-item-col" cols="12" md="6" xl="5">
                       <Datetime
+                        :key="'research-date-' + chItem.id + '-' + $i18n.locale"
                         v-model="chItem.updated_at"
                         type="datetime"
                         :class="

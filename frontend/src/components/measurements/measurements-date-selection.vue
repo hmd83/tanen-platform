@@ -33,7 +33,12 @@
               interval === 'year' || interval === 'month' ? 'month' : 'date'
             "
             :first-day-of-week="1"
-            :locale="locale"
+            :locale="datePickerLocale"
+            :header-date-format="datePickerFormatters.headerDateFormat"
+            :month-format="datePickerFormatters.monthFormat"
+            :title-date-format="datePickerFormatters.titleDateFormat"
+            :day-format="datePickerFormatters.dayFormat"
+            :year-format="datePickerFormatters.yearFormat"
             no-title
             scrollable
           >
@@ -103,7 +108,12 @@
           <v-date-picker
             v-model="datesCopy"
             :first-day-of-week="1"
-            :locale="locale"
+            :locale="datePickerLocale"
+            :header-date-format="datePickerFormatters.headerDateFormat"
+            :month-format="datePickerFormatters.monthFormat"
+            :title-date-format="datePickerFormatters.titleDateFormat"
+            :day-format="datePickerFormatters.dayFormat"
+            :year-format="datePickerFormatters.yearFormat"
             range
             no-title
             scrollable
@@ -139,6 +149,10 @@
 </template>
 
 <script>
+import {
+  getNumberLocale,
+  getVuetifyDatePickerFormatters,
+} from '@utils/arabicLocales'
 import { mapGetters } from 'vuex'
 
 export default {
@@ -204,6 +218,12 @@ export default {
   },
   computed: {
     ...mapGetters('devices', ['devices']),
+    datePickerFormatters() {
+      return getVuetifyDatePickerFormatters(this.locale)
+    },
+    datePickerLocale() {
+      return getNumberLocale(this.locale)
+    },
     locale() {
       return this.$i18n.locale
     },

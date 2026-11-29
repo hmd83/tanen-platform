@@ -4,7 +4,7 @@
       v-model="showDrawer"
       fixed
       temporary
-      right
+      :right="!$vuetify.rtl"
       class="nav-drawer"
     >
       <div class="nav-drawer-wrapper d-flex flex-column justify-space-between">
@@ -75,7 +75,7 @@
               </v-list-item-avatar>
               <v-list-item-content>
                 <v-list-item-title>{{
-                  locale === 'ar'
+                  isAr
                     ? 'الترخيص والمصدر المفتوح'
                     : 'Open Source & License'
                 }}</v-list-item-title>
@@ -165,12 +165,6 @@ export default {
           show: true,
         },
         {
-          icon: 'icon-beep-base',
-          title: this.$i18n.t('Log_data_import'),
-          route: 'import',
-          show: this.userHasBeepBase,
-        },
-        {
           icon: 'mdi-format-list-checks',
           title: this.$i18n.tc('Checklist_template', 2),
           route: 'checklists',
@@ -215,7 +209,7 @@ export default {
           title: 'Tanen ' + this.$i18n.t('Website'),
           external: true,
           route:
-            this.locale === 'ar'
+            this.isAr
               ? 'https://tanen.eu/ar/'
               : this.locale === 'de'
               ? 'https://tanen.eu/'
@@ -244,6 +238,12 @@ export default {
       } else {
         return false
       }
+    },
+    isAr() {
+      return (
+        typeof this.locale === 'string' &&
+        (this.locale === 'ar' || this.locale.toLowerCase().startsWith('ar-'))
+      )
     },
     locale() {
       return this.$i18n.locale

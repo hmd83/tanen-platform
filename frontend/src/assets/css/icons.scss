@@ -69,11 +69,14 @@
     }
   }
 
-  &-beep-base {
-    width: 41px;
+  &-beep-base,
+  &-tanen-base {
+    width: 24px;
     height: 28px;
     background-color: transparent;
-    background-image: url('~@assets/img/icons/icn_beep_base_small.png');
+    background-image: url('~@assets/img/icons/icn_tanen_base_small.svg');
+    background-repeat: no-repeat;
+    background-position: center;
     background-size: contain;
     border: 0;
   }

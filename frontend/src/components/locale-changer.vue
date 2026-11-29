@@ -8,19 +8,43 @@
           color="transparent"
           v-on="on"
         >
-          <img
-            style="width:20px;"
-            :src="getFlagUrl(selectedLanguage)"
-          />
+          <img style="width:20px;" :src="getFlagUrl(selectedLanguage)" />
           <v-icon>mdi-menu-down</v-icon>
         </v-btn>
       </template>
 
-      <v-list>
-        <template v-for="language in languages">
+      <v-list dense class="locale-changer-list">
+        <v-subheader class="locale-section-header">العربية</v-subheader>
+        <template v-for="language in arabicLanguages">
           <v-list-item
-            :key="language.title"
-            :value="language"
+            :key="language.lang"
+            :class="{
+              'locale-item-active': language.lang === selectedLanguage,
+            }"
+            @click="switchLocale(language.lang)"
+          >
+            <v-list-item-avatar>
+              <img :src="getFlagUrl(language.lang)" />
+            </v-list-item-avatar>
+
+            <v-list-item-content>
+              <v-list-item-title v-text="language.title"></v-list-item-title>
+              <v-list-item-subtitle
+                v-if="language.subtitle"
+                v-text="language.subtitle"
+              ></v-list-item-subtitle>
+            </v-list-item-content>
+          </v-list-item>
+        </template>
+
+        <v-divider class="my-1"></v-divider>
+
+        <template v-for="language in otherLanguages">
+          <v-list-item
+            :key="language.lang"
+            :class="{
+              'locale-item-active': language.lang === selectedLanguage,
+            }"
             @click="switchLocale(language.lang)"
           >
             <v-list-item-avatar>
@@ -40,6 +64,7 @@
 <script>
 import Api from '@api/Api'
 import languages from '@assets/js/languages'
+import { getNumberLocale, isArabicLocale } from '@utils/arabicLocales'
 import { Settings } from 'luxon' // for hive-inspect vue-datetime picker
 import { mapGetters } from 'vuex'
 
@@ -48,6 +73,8 @@ export default {
   data() {
     return {
       languages: languages.languageArray,
+      arabicLanguages: languages.arabicLanguageArray,
+      otherLanguages: languages.otherLanguageArray,
       assetsUrl:
         process.env.VUE_APP_ASSETS_URL ||
         process.env.VUE_APP_ASSETS_URL_FALLBACK,
@@ -94,7 +121,7 @@ export default {
   },
   methods: {
     getFlagUrl(lang) {
-      if (lang === 'ar') {
+      if (isArabicLocale(lang)) {
         return '/img/flags/ar.svg'
       }
       return this.assetsUrl + `/img/flags/${lang}.svg`
@@ -111,6 +138,7 @@ export default {
           if (!response) {
             console.log('error')
           }
+          this.$i18n.locale = locale
           this.$store.commit('auth/SET_CURRENT_USER', response.data)
           localStorage.beepLocale = locale
           console.log('switch language to ', locale)
@@ -130,7 +158,7 @@ export default {
     setLocale() {
       if (
         (this.userLocale === null && localStorage.beepLocale) ||
-        this.userLocale !== localStorage.beepLocale
+        (localStorage.beepLocale && this.userLocale !== localStorage.beepLocale)
       ) {
         // if beepLocale is set to something (different) via sign-in page
         this.switchLocale(localStorage.beepLocale)
@@ -144,7 +172,8 @@ export default {
         this.$i18n.locale = newLocale
         // this.switchLocale(newLocale)
       }
-      Settings.defaultLocale = this.$i18n.locale // for hive-inspect vue-datetime picker
+      Settings.defaultNumberingSystem = 'latn'
+      Settings.defaultLocale = getNumberLocale(this.$i18n.locale) // for hive-inspect vue-datetime picker
     },
   },
 }
@@ -154,6 +183,17 @@ export default {
 .locale-changer-button {
   min-width: 48px !important;
   padding: 0 0 0 4px !important;
+}
+.locale-changer-list {
+  min-width: 260px;
+}
+.locale-section-header {
+  height: 30px;
+  font-weight: 700;
+  color: #1b5e20;
+}
+.locale-item-active {
+  background-color: rgba(248, 177, 51, 0.16);
 }
 .v-avatar {
   width: 30px !important;

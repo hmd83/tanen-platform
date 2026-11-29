@@ -387,7 +387,7 @@ class MeasurementController extends Controller
     {
         $locale = null;
         if ($request->filled('locale'))
-            $locale = $request->input('locale');
+            $locale = strtolower(substr($request->input('locale'), 0, 2));
 
         return Response::json(Measurement::getValidMeasurements(false, false, $locale));
     }

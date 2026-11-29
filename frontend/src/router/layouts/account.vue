@@ -5,7 +5,7 @@
         v-for="bee in nrOfBees"
         :id="'bee' + bee"
         :key="'b' + bee"
-        :class="(mobile ? 'bee--mobile' : '') + (darkMode ? ' bee--light' : '')"
+        :class="mobile ? 'bee--mobile' : ''"
       ></div>
     </div>
     <div
@@ -51,7 +51,12 @@
       <slot></slot>
       <div class="caption text-center px-4 pb-3 pt-1" style="opacity: 0.78;">
         <a href="#" @click.prevent="showLegal = true">
-          {{ $i18n.locale === 'ar' ? 'الترخيص والمصدر المفتوح (AGPLv3)' : 'Open Source & License (AGPLv3)' }}
+          {{
+            $i18n.locale === 'ar' ||
+            ($i18n.locale && $i18n.locale.toLowerCase().startsWith('ar-'))
+              ? 'الترخيص والمصدر المفتوح (AGPLv3)'
+              : 'Open Source & License (AGPLv3)'
+          }}
         </a>
       </div>
     </v-card>
@@ -134,18 +139,20 @@ export default {
   position: absolute;
   width: 100%;
   height: 100%;
+  overflow: hidden;
+  pointer-events: none;
 }
 #bee1,
 #bee2,
 #bee3,
 #bee4 {
   position: absolute;
-  width: 20px;
-  height: 20px;
-  background-image: url($ASSETS+'/img/icons/icn_bee_dark.svg');
-  &.bee--light {
-    background-image: url($ASSETS+'/img/icons/icn_bee.svg');
-  }
+  width: 24px;
+  height: 24px;
+  background-image: url('/img/logo.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
 }
 #bee1 {
   animation: beeAnimation1 11s linear infinite, rotateBee1 11s linear infinite;
@@ -154,8 +161,8 @@ export default {
   }
 }
 #bee2 {
-  width: 27px;
-  height: 27px;
+  width: 30px;
+  height: 30px;
   animation: beeAnimation2 8s linear infinite,
     rotateBee2 8s cubic-bezier(0.02, 0.01, 0.31, 1) infinite;
   &.bee--mobile {
@@ -164,8 +171,8 @@ export default {
   }
 }
 #bee3 {
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
   animation: beeAnimation3 12s linear infinite, rotateBee3 4s linear infinite;
   &.bee--mobile {
     animation: beeAnimation3 6s linear infinite, rotateBee3 2s linear infinite;
@@ -234,49 +241,49 @@ export default {
 }
 @keyframes rotateBee1 {
   0% {
-    transform: rotate(63deg);
+    transform: rotate(-12deg);
   }
   50% {
-    transform: rotate(40deg);
+    transform: rotate(12deg);
   }
   100% {
-    transform: rotate(35deg);
+    transform: rotate(-8deg);
   }
 }
 @keyframes rotateBee2 {
   0% {
-    transform: rotate(40deg);
+    transform: rotate(10deg);
   }
   74% {
-    transform: rotate(60deg);
+    transform: rotate(-14deg);
   }
   77% {
-    transform: rotate(35deg);
+    transform: rotate(8deg);
   }
   100% {
-    transform: rotate(18deg);
+    transform: rotate(-6deg);
   }
 }
 @keyframes rotateBee3 {
   0% {
-    transform: rotate(38deg);
+    transform: rotate(-10deg);
   }
   50% {
-    transform: rotate(52deg);
+    transform: rotate(10deg);
   }
   100% {
-    transform: rotate(38deg);
+    transform: rotate(-10deg);
   }
 }
 @keyframes rotateBee4 {
   0% {
-    transform: rotate(228deg);
+    transform: rotate(12deg);
   }
   60% {
-    transform: rotate(236deg);
+    transform: rotate(-12deg);
   }
   100% {
-    transform: rotate(228deg);
+    transform: rotate(12deg);
   }
 }
 </style>

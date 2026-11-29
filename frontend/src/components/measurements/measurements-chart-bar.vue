@@ -24,6 +24,7 @@ import {
 import 'chartjs-adapter-moment'
 import ChartDataLabels from 'chartjs-plugin-datalabels'
 import { lightenColor } from '@mixins/methodsMixin'
+import { getNumberLocale, isArabicLocale } from '@utils/arabicLocales'
 
 ChartJS.register(
   BarElement,
@@ -96,6 +97,7 @@ export default {
     chartOptions() {
       const self = this
       return {
+        locale: self.chartLocale,
         maintainAspectRatio: false,
         events: ['mousemove', 'mouseout', 'click', 'touchstart', 'touchmove'],
         scales: {
@@ -143,11 +145,16 @@ export default {
       }
     },
     displayFormats() {
+      const isAr = isArabicLocale(this.locale)
       return {
-        day: 'D MMM',
+        month: isAr ? 'MMMM YYYY' : 'MMM YYYY',
+        day: isAr ? 'D MMMM' : 'D MMM',
         hour: this.location !== 'flashlog' ? 'ddd H:mm' : 'llll',
         minute: 'LT',
       }
+    },
+    chartLocale() {
+      return getNumberLocale(this.locale)
     },
     locale() {
       return this.$i18n.locale
@@ -256,6 +263,15 @@ export default {
   watch: {
     locale() {
       this.$moment.locale(this.locale)
+      this.$nextTick(() => {
+        const chart =
+          this.$refs.Bar &&
+          this.$refs.Bar.getCurrentChart &&
+          this.$refs.Bar.getCurrentChart()
+        if (chart) {
+          chart.update()
+        }
+      })
     },
   },
   created() {

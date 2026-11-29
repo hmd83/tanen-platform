@@ -256,6 +256,7 @@
                 ></labelWithDescription>
                 <Datetime
                   v-if="activeInspection"
+                  :key="'inspect-date-' + $i18n.locale"
                   v-model="inspectionDate"
                   type="datetime"
                   class="color-accent"
@@ -572,6 +573,7 @@
                               ></labelWithDescription>
                               <Datetime
                                 v-if="activeInspection"
+                                :key="'reminder-date-' + $i18n.locale"
                                 v-model="reminderDate"
                                 :placeholder="`${$t('Set_notification_date')}`"
                                 type="datetime"

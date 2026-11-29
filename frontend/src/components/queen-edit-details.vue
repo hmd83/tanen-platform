@@ -63,7 +63,12 @@
                 <v-date-picker
                   v-model="queenBirthDate"
                   :first-day-of-week="1"
-                  :locale="locale"
+                  :locale="datePickerLocale"
+                  :header-date-format="datePickerFormatters.headerDateFormat"
+                  :month-format="datePickerFormatters.monthFormat"
+                  :title-date-format="datePickerFormatters.titleDateFormat"
+                  :day-format="datePickerFormatters.dayFormat"
+                  :year-format="datePickerFormatters.yearFormat"
                   scrollable
                 >
                   <v-spacer></v-spacer>
@@ -163,6 +168,10 @@ import {
   momentifyRemoveTime,
 } from '@mixins/momentMixin'
 import { getLabel, readTaxonomy } from '@mixins/methodsMixin'
+import {
+  getNumberLocale,
+  getVuetifyDatePickerFormatters,
+} from '@utils/arabicLocales'
 import Treeselect from '@riophae/vue-treeselect'
 
 export default {
@@ -212,6 +221,12 @@ export default {
   },
   computed: {
     ...mapGetters('taxonomy', ['beeRacesList']),
+    datePickerFormatters() {
+      return getVuetifyDatePickerFormatters(this.locale)
+    },
+    datePickerLocale() {
+      return getNumberLocale(this.locale)
+    },
     locale() {
       return this.$i18n.locale
     },

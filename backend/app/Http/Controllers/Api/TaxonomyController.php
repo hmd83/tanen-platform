@@ -68,7 +68,7 @@ class TaxonomyController extends Controller
     */
     public function taxonomy(Request $request)
     {
-        $locale   = $request->filled('locale') ? $request->input('locale') : LaravelLocalization::getCurrentLocale();
+        $locale   = $request->filled('locale') ? strtolower(substr($request->input('locale'), 0, 2)) : LaravelLocalization::getCurrentLocale();
         $order    = ($request->filled('order') && $request->input('order'));
         $flat     = ($request->filled('flat') && $request->input('flat'));
         

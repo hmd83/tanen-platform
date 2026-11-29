@@ -98,7 +98,8 @@
               }"
             >
               <img
-                :src="assetsUrl + '/img/BEEP-alert-rule.png'"
+                src="/img/tanen-alert-rule.svg"
+                alt="TanenBase alert rules"
                 style="max-width: 180px;"
               />
             </router-link>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 36" width="32" height="36">
+  <!-- Outer TanenBase Waterproof Enclosure -->
+  <rect x="5" y="2" width="20" height="26" rx="3" fill="none" stroke="#f29100" stroke-width="2.2"/>
+  <!-- Corner Screws -->
+  <circle cx="8" cy="5" r="1.1" fill="#f29100"/>
+  <circle cx="22" cy="5" r="1.1" fill="#f29100"/>
+  <circle cx="8" cy="25" r="1.1" fill="#f29100"/>
+  <circle cx="22" cy="25" r="1.1" fill="#f29100"/>
+  <!-- Side Push Button -->
+  <path d="M 25.5 13 L 28.5 13 C 29.5 13, 29.5 17, 28.5 17 L 25.5 17 Z" fill="#f29100"/>
+  <!-- Inner TanenBase Electronics/Label Module -->
+  <rect x="9.5" y="7.5" width="11" height="15" rx="1.2" fill="#f29100"/>
+  <!-- White Label Detail (mini QR / brand lines) -->
+  <rect x="11.2" y="9.5" width="7.6" height="2.2" rx="0.6" fill="#ffffff"/>
+  <rect x="11.5" y="13.5" width="3" height="3" fill="#ffffff"/>
+  <rect x="15.5" y="13.5" width="3" height="3" fill="#ffffff"/>
+  <rect x="11.5" y="17.5" width="3" height="3" fill="#ffffff"/>
+  <rect x="15.5" y="18.5" width="3" height="2" fill="#ffffff"/>
+  <!-- Bottom Cable Glands & Sensor Cables -->
+  <rect x="9.5" y="28" width="3.5" height="2.8" rx="0.6" fill="#f29100"/>
+  <rect x="17" y="28" width="3.5" height="2.8" rx="0.6" fill="#f29100"/>
+  <path d="M 11.25 30.8 L 10.7 34.5" stroke="#f29100" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M 18.75 30.8 L 19.3 34.5" stroke="#f29100" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

@@ -1,3 +1,5 @@
+import { isArabicLocale } from '@utils/arabicLocales'
+
 export const momentAge = {
   methods: {
     momentAge(date) {
@@ -172,6 +174,11 @@ export const momentify = {
 export const momentifyDayMonth = {
   methods: {
     momentifyDayMonth(date) {
+      if (isArabicLocale(this.$i18n.locale)) {
+        return this.$moment(date)
+          .locale(this.$i18n.locale)
+          .format('D MMMM')
+      }
       const currentYear = this.$moment(date).format('YYYY')
       const currentYearEn = ', ' + currentYear
       const currentYearEsPt = ' de ' + currentYear

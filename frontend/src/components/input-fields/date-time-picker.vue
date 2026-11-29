@@ -16,6 +16,7 @@
 
       <Datetime
         v-if="item.input === 'date'"
+        :key="'field-date-' + item.id + '-' + $i18n.locale"
         v-model="dateInput"
         :placeholder="`${$t('Select')} ${$t('Date').toLocaleLowerCase()}`"
         type="datetime"

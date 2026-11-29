@@ -307,6 +307,7 @@
                 ></v-switch>
               </div>
               <Treeselect
+                :key="'exclude-months-' + $i18n.locale"
                 v-model="activeAlertRule.exclude_months"
                 class="color-red"
                 :options="months"

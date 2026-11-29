@@ -51,7 +51,7 @@ class UserController extends Controller
             event( new ApiTokenLogin('api', $request->user(), false) );
             
             if (isset($request->user()->locale))
-                App::setlocale($request->user()->locale);
+                App::setlocale(strtolower(substr($request->user()->locale, 0, 2)));
             
             return $this->returnToken($request);
         }
@@ -89,7 +89,7 @@ class UserController extends Controller
             if ($request->user()->hasVerifiedEmail())
             {
                 if (isset($request->user()->locale))
-                    App::setlocale($request->user()->locale);
+                    App::setlocale(strtolower(substr($request->user()->locale, 0, 2)));
                 
                 return $this->returnToken($request);
             }
@@ -465,7 +465,7 @@ class UserController extends Controller
             $request->all(),
             array
             (
-                'locale'   => 'required|string|min:2|max:2',
+                'locale'   => ['required', 'string', 'min:2', 'max:10', 'regex:/^[a-z]{2}(-[A-Za-z0-9]{2,7})?$/'],
             ),
             array
             (
@@ -491,6 +491,10 @@ class UserController extends Controller
 
                 if ($saved)
                     return Response::json($user, 200);
+            }
+            else if ($request->filled('locale') && $request->input('locale') == $user->locale)
+            {
+                return Response::json($user, 200);
             }
         }
         return Response::json(['message' => 'user_not_edited'], 500);

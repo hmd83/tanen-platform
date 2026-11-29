@@ -26,6 +26,7 @@ import 'chartjs-adapter-moment'
 import ChartDataLabels from 'chartjs-plugin-datalabels'
 import annotationPlugin from 'chartjs-plugin-annotation'
 import { lightenColor } from '@mixins/methodsMixin'
+import { getNumberLocale, isArabicLocale } from '@utils/arabicLocales'
 
 ChartJS.register(
   Filler,
@@ -181,6 +182,7 @@ export default {
       return {
         // responsive: true,
         // clip: 5, enable when using annotation boxes
+        locale: self.chartLocale,
         maintainAspectRatio: false,
         events: ['mousemove', 'mouseout', 'click', 'touchstart', 'touchmove'],
         scales: {
@@ -281,8 +283,10 @@ export default {
       }
     },
     displayFormats() {
+      const isAr = isArabicLocale(this.locale)
       return {
-        day: 'D MMM',
+        month: isAr ? 'MMMM YYYY' : 'MMM YYYY',
+        day: isAr ? 'D MMMM' : 'D MMM',
         hour: this.location !== 'flashlog' ? 'ddd H:mm' : 'llll',
         minute: 'LT',
       }
@@ -342,6 +346,9 @@ export default {
       })
 
       return inspectionsForLineCharts
+    },
+    chartLocale() {
+      return getNumberLocale(this.locale)
     },
     locale() {
       return this.$i18n.locale
@@ -475,6 +482,15 @@ export default {
   watch: {
     locale() {
       this.$moment.locale(this.locale)
+      this.$nextTick(() => {
+        const chart =
+          this.$refs.line &&
+          this.$refs.line.getCurrentChart &&
+          this.$refs.line.getCurrentChart()
+        if (chart) {
+          chart.update()
+        }
+      })
     },
   },
   created() {

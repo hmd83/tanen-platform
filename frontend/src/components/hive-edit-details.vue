@@ -334,10 +334,12 @@ export default {
     selectLocale(array) {
       if (array.length) {
         const locale = this.$i18n.locale
-        if (array[0].trans[locale] === undefined) {
+        const baseLocale =
+          locale && locale.toLowerCase().startsWith('ar-') ? 'ar' : locale
+        if (array[0].trans[baseLocale] === undefined) {
           return 'en'
         } else {
-          return locale
+          return baseLocale
         }
       } else {
         return 'en'

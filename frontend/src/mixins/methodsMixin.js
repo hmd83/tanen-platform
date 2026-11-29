@@ -1,4 +1,5 @@
 import Api from '@api/Api'
+import { getBaseLocale } from '@utils/arabicLocales'
 import { mapGetters } from 'vuex'
 
 export const checkAlerts = {
@@ -415,13 +416,13 @@ export const deleteHiveTag = {
 export const getLabel = {
   methods: {
     getLabel(item) {
+      const baseLocale = getBaseLocale(this.$i18n.locale)
       return item === undefined
         ? 'unknown'
         : item.trans !== undefined &&
           item.trans !== null &&
-          (item.trans[this.$i18n.locale] !== undefined ||
-            item.trans.en !== undefined)
-        ? item.trans[this.$i18n.locale] || item.trans.en
+          (item.trans[baseLocale] !== undefined || item.trans.en !== undefined)
+        ? item.trans[baseLocale] || item.trans.en
         : item.name
     },
   },
