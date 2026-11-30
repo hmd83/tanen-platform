@@ -14,5 +14,6 @@ class DatabaseSeeder extends Seeder
         $this->call(DeviceCorrectionSeeder::class);
         $this->call(MeasurementSeeder::class);
         $this->call(TanenArabicSeeder::class);
+        $this->call(DashboardPermissionSeeder::class);
     }
 }

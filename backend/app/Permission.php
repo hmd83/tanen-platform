@@ -154,6 +154,11 @@ class Permission extends LaratrustPermission
                 'name' => 'translation-delete',
                 'display_name' => 'Delete translation',
                 'description' => 'Delete translation items'
+            ],
+            [
+                'name' => 'dashboard',
+                'display_name' => 'Dashboard',
+                'description' => 'Allow users to create and manage public dashboards'
             ]
         ];
 

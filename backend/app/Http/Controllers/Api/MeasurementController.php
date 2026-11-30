@@ -1616,10 +1616,15 @@ class MeasurementController extends Controller
 
         // Add cleaned weight
         if($loadCleanWeight){
-            $alter_request = $request;
-            $alter_request["id"] = [$alter_request["id"]];
-            $clean_weight_query = $this -> cleanedWeightQuery($alter_request) ;
-            $clean_weight_out = Device::getInfluxQuery($clean_weight_query, 'data');
+            $alter_request = clone $request;
+            if ($alter_request->filled('id') && !is_array($alter_request['id'])) {
+                $alter_request['id'] = [$alter_request['id']];
+            }
+            if ($alter_request->filled('hive_id') && !is_array($alter_request['hive_id'])) {
+                $alter_request['hive_id'] = [$alter_request['hive_id']];
+            }
+            $clean_weight_query = $this->cleanedWeightQuery($alter_request);
+            $clean_weight_out = is_string($clean_weight_query) ? Device::getInfluxQuery($clean_weight_query, 'data') : [];
             array_shift($clean_weight_out);
             if (count($sensors_out) == 0)
             {

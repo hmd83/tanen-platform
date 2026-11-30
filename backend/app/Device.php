@@ -150,7 +150,8 @@ class Device extends Model
 
     public function getOnlineAttribute()
     {
-        $refresh_min  = max(15, $this->getRefreshMin() * 2);
+        $configured_refresh = $this->getRefreshMin();
+        $refresh_min  = $configured_refresh > 0 ? max(15, $configured_refresh * 2) : 120;
         $min_msg_date = date('Y-m-d H:i:s', time()-(60*$refresh_min)); // at least
         if (isset($this->last_message_received) && $this->last_message_received > $min_msg_date)
             return true;

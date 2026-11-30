@@ -110,5 +110,16 @@ class Role extends LaratrustRole
           $trans->save();
           $trans->attachPermissions($perm_language_editor); 
         }
+
+        if (Role::where('name', 'dashboard')->count() == 0)
+        {
+          $perm_dashboard = Permission::where('name', 'dashboard')->get();
+          $dash = new Role();
+          $dash->name         = 'dashboard';
+          $dash->display_name = 'Dashboard user';
+          $dash->description  = 'User is allowed to create and manage public dashboards';
+          $dash->save();
+          $dash->attachPermissions($perm_dashboard);
+        }
     }
 }

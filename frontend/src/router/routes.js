@@ -160,15 +160,22 @@ export default [
     name: 'checklists',
     component: () => lazyLoadView(import('@views/checklist.vue')),
   },
-  // {
-  //   meta: {
-  //     authRequired: true,
-  //     depth: 1,
-  //   },
-  //   path: '/dashboard/:id',
-  //   name: 'dashboard',
-  //   component: () => lazyLoadView(import('@views/dashboard.vue')),
-  // },
+  {
+    meta: {
+      depth: 1,
+    },
+    path: '/dashboard',
+    name: 'dashboard-entry',
+    component: () => lazyLoadView(import('@views/dashboard.vue')),
+  },
+  {
+    meta: {
+      depth: 1,
+    },
+    path: '/dashboard/:code',
+    name: 'dashboard',
+    component: () => lazyLoadView(import('@views/dashboard.vue')),
+  },
   {
     meta: {
       authRequired: true,

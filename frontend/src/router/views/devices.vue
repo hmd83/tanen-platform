@@ -103,7 +103,7 @@
         </v-col>
         <v-col
           v-for="(ownedDevice, index) in ownedDevices"
-          :key="ownedDevice.key"
+          :key="ownedDevice.id || ownedDevice._uid || index"
           sm="auto"
           class="device-item"
           dense
@@ -144,7 +144,7 @@
                       v-else
                       height="auto"
                       tile
-                      color="accent"
+                      color="transparent"
                       class="mt-n1"
                     >
                       <img
@@ -280,11 +280,7 @@
                   <v-col cols="12" md="6" class="pb-0 pb-sm-3">
                     <v-text-field
                       v-model="ownedDevice.key"
-                      :label="
-                        $t('sensor_key') +
-                          (ownedDevice.type === 'beep' ? '*' : '')
-                      "
-                      :disabled="ownedDevice.type === 'beep'"
+                      :label="$t('sensor_key')"
                     />
                   </v-col>
                   <v-col cols="12" md="6" class="pb-0 pb-sm-3">
@@ -684,6 +680,7 @@ export default {
     addDevice() {
       var key = this.randomString(16).toLowerCase()
       this.devices.splice(0, 0, {
+        _uid: 'new-' + Date.now() + '-' + key,
         name: 'Device ' + (this.ownedDevices.length + 1),
         key: key,
         owner: true,

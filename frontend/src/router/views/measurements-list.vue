@@ -1148,15 +1148,7 @@ export default {
           var sortedArray = this.currentLastSensorValues
             .slice()
             .sort(function(a, b) {
-              const compareA = self.$i18n.t(a.name)
-              const compareB = self.$i18n.t(b.name)
-              if (compareA < compareB) {
-                return -1
-              }
-              if (compareA > compareB) {
-                return 1
-              }
-              return 0
+              return self.compareSensorOrder(a.name, b.name)
             })
           this.currentLastSensorValues = sortedArray
           this.lastSensorDate = response.data.time
@@ -1411,6 +1403,23 @@ export default {
         this.dates = [dates[1], dates[0]]
       }
     },
+    compareSensorOrder(a, b) {
+      const order = this.SENSOR_DISPLAY_ORDER || []
+      const ia = order.indexOf(a)
+      const ib = order.indexOf(b)
+      if (ia !== -1 && ib !== -1) {
+        return ia - ib
+      }
+      if (ia !== -1) {
+        return -1
+      }
+      if (ib !== -1) {
+        return 1
+      }
+      const labelA = this.$i18n.t(a)
+      const labelB = this.$i18n.t(b)
+      return labelA < labelB ? -1 : labelA > labelB ? 1 : 0
+    },
     confirmViewAlert(alert) {
       // TODO: finetune message, add date?
       this.$refs.confirm
@@ -1524,6 +1533,13 @@ export default {
             this.currentDebugSensors.push(quantity)
             this.debugSensorsPresent = true
           }
+        })
+        const self = this
+        this.currentSensors.sort(function(a, b) {
+          return self.compareSensorOrder(a, b)
+        })
+        this.currentDebugSensors.sort(function(a, b) {
+          return self.compareSensorOrder(a, b)
         })
       } else {
         this.measurementData = null

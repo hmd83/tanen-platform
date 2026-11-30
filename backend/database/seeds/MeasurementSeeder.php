@@ -15,6 +15,7 @@ class MeasurementSeeder extends Seeder
     protected $valid_sensors = [
             't'         => 'temperature',
             'h'         => 'humidity',
+            'h_i'       => 'humidity_inside',
             'p'         => 'air_pressure',
             'w'         => 'weight_sum',
             'l'         => 'light',
@@ -37,6 +38,9 @@ class MeasurementSeeder extends Seeder
             'weight_kg_noOutlier' => 'weight_kg_noOutlier',
             'weight_kg' => 'weight_kg',
             'weight_kg_corrected' => 'weight_kg_corrected',
+            'net_weight_kg'       => 'net_weight_kg',
+            'mean_net_weight_kg'  => 'mean_net_weight_kg',
+            'mean_weight_kg'      => 'mean_weight_kg',
             'rssi'      => 'rssi',
             'snr'       => 'snr',
             'lat'       => 'lat',
@@ -64,6 +68,7 @@ class MeasurementSeeder extends Seeder
     protected $output_sensors = [
             't',
             'h',
+            'h_i',
             'p',
             'l',
             'bv',
@@ -80,6 +85,9 @@ class MeasurementSeeder extends Seeder
             'weight_kg_noOutlier',
             'weight_kg',
             'weight_kg_corrected',
+            'net_weight_kg',
+            'mean_net_weight_kg',
+            'mean_weight_kg',
             'rssi',
             'snr',
             'lat',
@@ -104,6 +112,7 @@ class MeasurementSeeder extends Seeder
         't_0',
         't_1',
         'h',
+        'h_i',
         'p',
         'l',
         'bv',
@@ -118,6 +127,9 @@ class MeasurementSeeder extends Seeder
         'weight_kg'           => 'F29100',
         'weight_kg_corrected' => 'F8B133',
         'weight_kg_noOutlier' => 'B7701F',
+        'net_weight_kg'       => 'FCBB5A',
+        'mean_net_weight_kg'  => 'FF6B6B',
+        'mean_weight_kg'      => 'FF0000',
         'w'                   => 'E68A00',
         'w_v'                 => 'D97706',
         'w_fl'                => 'CA8A04',
@@ -129,6 +141,7 @@ class MeasurementSeeder extends Seeder
         't_0'                 => 'E64A19',
         't_1'                 => 'C2185B',
         'h'                   => '09BDEF',
+        'h_i'                 => '497EAA',
         'p'                   => '094DA0',
         'l'                   => 'FBC02D',
         'bv'                  => '049717',
@@ -174,9 +187,15 @@ class MeasurementSeeder extends Seeder
         			case 'h':
         				$pq_id = PhysicalQuantity::where('name',$name)->first()->id;
         				break;
+        			case 'h_i':
+        				$pq_id = PhysicalQuantity::where('name','Humidity')->first()->id;
+        				break;
         			case 'weight_kg':
         			case 'weight_kg_corrected':
                     case 'weight_kg_noOutlier':
+                    case 'net_weight_kg':
+                    case 'mean_net_weight_kg':
+                    case 'mean_weight_kg':
         				$pq_id = PhysicalQuantity::where('unit','kg')->first()->id;
         				break;
         			case 't_i':

@@ -222,6 +222,8 @@ class UserController extends Controller
             $user->roles()->detach();
         }
 
+        $user->emptyCache();
+
         // Edit sensors
         if($request->filled('sensors'))
         {

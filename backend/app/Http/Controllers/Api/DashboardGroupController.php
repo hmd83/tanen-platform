@@ -55,7 +55,7 @@ class DashboardGroupController extends Controller
         // Create output
         $hive_id= $request->filled('hive_id') ? $request->input('hive_id') : null;
         
-        $out = Cache::remember('dashboard-code'.$code.'-hive-'.$hive_id.'-data', env('CACHE_TIMEOUT_LONG'), function () use ($code, $hive_id)
+        $out = Cache::remember('dashboard-code'.$code.'-hive-'.$hive_id.'-data', env('CACHE_TIMEOUT_SHORT', 50), function () use ($code, $hive_id)
         { 
             $out    = [];
             $dgroup = DashboardGroup::where('code', $code)->first();
@@ -84,6 +84,7 @@ class DashboardGroupController extends Controller
                             
                             $device                      = $hive->hasDevices() ? $hive->devices->first() : null;
                             $hive_array['device_online'] = isset($device) ? $device->online : '';
+                            $hive_array['last_message_received'] = isset($device) ? $device->last_message_received : null;
 
                             if (isset($hive_id)) // request specific hive data
                             {
@@ -178,7 +179,7 @@ class DashboardGroupController extends Controller
     }
 
 
-    public function show($id)
+    public function show(Request $request, $id)
     {
         $dgroup = $request->user()->dashboardGroups()->findOrFail($id);
         return $dgroup;

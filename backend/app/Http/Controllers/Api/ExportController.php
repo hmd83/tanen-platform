@@ -649,6 +649,9 @@ class ExportController extends Controller
             $queryList = Device::getAvailableSensorNamesNoCache($names, $where, $database);
             if (count($queryList) == 0)
                 $queryList = $names;
+
+            if (count($queryList) == 0)
+                return null;
             
             foreach ($queryList as $i => $name) 
                 $queryList[$i] = 'MEAN("'.$name.'") AS "'.$name.'"';
@@ -664,6 +667,9 @@ class ExportController extends Controller
             else
                 $names = $this->output_weather;
 
+            if (count($names) == 0)
+                return null;
+
             foreach ($names as $i => $name) 
                 $names[$i] = 'MEAN("'.$name.'") AS "'.$name.'"';
 
@@ -674,7 +680,8 @@ class ExportController extends Controller
         
         try{
             $data   = $this->client::query($query, $options)->getPoints(); // get first sensor date
-        } catch (InfluxDB\Exception $e) {
+        } catch (\Throwable $e) {
+            Log::warning('ExportController::exportCsvFromInflux failed: '.$e->getMessage());
             return null;
         }
 
@@ -770,7 +777,8 @@ class ExportController extends Controller
             $this->cacheRequestRate('influx-get');
             $this->cacheRequestRate('influx-csv');
             $data   = $this->client::query($query, $options)->getPoints(); // get first sensor date
-        } catch (InfluxDB\Exception $e) {
+        } catch (\Throwable $e) {
+            Log::warning('ExportController::generate_csv failed: '.$e->getMessage());
             return Response::json('influx-query-error: '.$query, 500);
         }
 
