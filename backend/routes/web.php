@@ -14,7 +14,7 @@
 Auth::routes(['verify' => true]);
 
 Route::get('/',function(){
-	return redirect()->away('https://app.beep.nl');
+	return redirect()->away(config('webapp.url', 'https://app.tanen.eu'));
 });
 
 Route::get('home', function(){
@@ -26,7 +26,7 @@ Route::get('admin', function(){
 });
 
 Route::get('webapp', function(){
-	return redirect()->away('https://app.beep.nl');
+	return redirect()->away(config('webapp.url', 'https://app.tanen.eu'));
 });
 
 Route::get('code', 	 	 ['as'=>'sample-code.code','uses'=>'SampleCodeController@code']);

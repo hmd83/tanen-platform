@@ -13,7 +13,7 @@
               outlined
               color="accent"
               class="mr-3"
-              :href="assetsUrl + pdfPath"
+              :href="pdfPath"
               target="_blank"
             >
               <v-icon left>mdi-download</v-icon>
@@ -51,7 +51,7 @@
             color="accent"
             small
             class="save-button-mobile-wide mb-3"
-            :href="assetsUrl + pdfPath"
+            :href="pdfPath"
             target="_blank"
           >
             <v-icon left>mdi-download</v-icon>
@@ -74,7 +74,7 @@
             <p class="beep-label">
               <em
                 >{{ $t('Hivetag_exp_1') }}
-                <a :href="assetsUrl + pdfPath" target="_blank">{{
+                <a :href="pdfPath" target="_blank">{{
                   $t('Hivetag_download_text')
                 }}</a
                 >{{ $t('Hivetag_exp_2') }}
@@ -199,10 +199,7 @@ export default {
       errors: [],
       showLoadingIconById: [],
       showExplanation: false,
-      assetsUrl:
-        process.env.VUE_APP_ASSETS_URL ||
-        process.env.VUE_APP_ASSETS_URL_FALLBACK,
-      pdfPath: '/img/beep-hivetags-A6.pdf',
+      pdfPath: '/img/tanen-hivetags-A6.pdf',
     }
   },
   computed: {
