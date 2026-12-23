@@ -109,8 +109,8 @@ class HiveController extends Controller
     */
     public function index(Request $request)
     {
-        if ($request->user()->hives()->count() > 0)
-            return response()->json(['hives'=>$request->user()->hives()->with('layers.frames', 'queen')->get()]);
+        if ($request->user()->allHives()->count() > 0)
+            return response()->json(['hives'=>$request->user()->allHives()->with('layers.frames', 'queen')->get()]);
 
         return response()->json(['error'=>'no hives available'],404);
     }
